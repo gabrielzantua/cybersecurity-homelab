@@ -1,0 +1,17 @@
+<!--
+  Isolated lab network.
+  - No <forward> element: no routing or NAT to the LAN or the internet.
+  - No IPv6 address: no IPv6 on this network.
+  Register manually (not automatically):
+    virsh -c qemu:///system net-define infrastructure/libvirt/networks/lab01.xml
+    virsh -c qemu:///system net-start lab01
+-->
+<network>
+  <name>lab01</name>
+  <bridge name='virbr-lab01' stp='on' delay='0'/>
+  <ip address='10.77.100.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='10.77.100.20' end='10.77.100.99'/>
+    </dhcp>
+  </ip>
+</network>
